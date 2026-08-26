@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "synergon"
+version = "0.1.0"
+description = "A federation of machines. Multi-machine task orchestrator."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Unitone" }]
+keywords = ["orchestrator", "distributed", "multi-machine", "agent", "homelab", "selfhosted"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Systems Administration",
+    "Topic :: System :: Distributed Computing",
+]
+dependencies = [
+    "asyncssh>=2.17",
+    "click>=8.1",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+]
+
+[project.scripts]
+synergon = "synergon.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/13thDW/synergon"
+Repository = "https://github.com/13thDW/synergon"
+Issues = "https://github.com/13thDW/synergon/issues"
