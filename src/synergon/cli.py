@@ -213,3 +213,39 @@ def ping(name: str) -> None:
     else:
         console.print(f"[red]Failed to reach {name}[/red]")
         raise SystemExit(1)
+
+
+@main.command()
+def status() -> None:
+    """Quick federation health check — ping all machines."""
+    config = FederationConfig.load()
+    if not config.machines:
+        console.print("[dim]No machines configured.[/dim]")
+        return
+
+    table = Table(title="Federation Status", border_style="dim")
+    table.add_column("Machine", style="bold cyan")
+    table.add_column("Status")
+    table.add_column("OS")
+    table.add_column("RAM", justify="right")
+    table.add_column("Disk Free", justify="right")
+
+    for m in config.machines:
+        console.print(f"[dim]Pinging {m.name}...[/dim]", end=" ")
+        caps = probe_sync(m)
+        if caps:
+            m.capabilities = caps
+            table.add_row(
+                m.name,
+                "[green]online[/green]",
+                f"{caps.get('os', '?')} {caps.get('arch', '?')}",
+                f"{caps.get('ram_gb', '?')} GB",
+                f"{caps.get('disk_free_gb', '?')} GB",
+            )
+            console.print("[green]ok[/green]")
+        else:
+            table.add_row(m.name, "[red]offline[/red]", "-", "-", "-")
+            console.print("[red]unreachable[/red]")
+
+    config.save()
+    console.print(table)

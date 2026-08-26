@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from synergon.config import FederationConfig
-from synergon.router import pick_machine
+from synergon.router import pick_machine, pick_machine_for_task
 from synergon.ssh import run_sync, ExecResult
 from synergon.tasks import TaskStore, TaskStatus
 
@@ -22,7 +22,10 @@ def execute_task(
         if machine is None:
             raise ValueError(f"Unknown machine: {target}")
     else:
-        machine = pick_machine(config)
+        if task_type:
+            machine = pick_machine_for_task(config, task_type)
+        else:
+            machine = pick_machine(config)
         if machine is None:
             raise ValueError("No machines configured")
 
